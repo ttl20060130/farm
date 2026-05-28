@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ttl.farm_system.mapper.DictDataMapper">
+
+    <!-- 根据字典类型查询字典数据信息 -->
+    <select id="selectDictDataByType" resultType="com.ttl.farm_system.entity.DictData">
+        SELECT dict_code,
+               dict_sort,
+               dict_label,
+               dict_value,
+               dict_type,
+               is_default,
+               status,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark
+        FROM sys_dict_data
+        WHERE dict_type = #{dictType}
+          AND status = '0'
+        ORDER BY dict_sort ASC, dict_code DESC
+    </select>
+
+</mapper>
